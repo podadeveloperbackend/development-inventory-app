@@ -1,0 +1,98 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id     String @id @default(uuid())
+  name   String
+  userId String
+}
+
+model Department {
+  id String @id @default(uuid())
+}
+
+model Invoice {
+  id            String @id @default(uuid())
+  invoiceNumber Json?  @unique
+  orderId       Json?  @unique
+}
+
+model Order {
+  id          String @id @default(uuid())
+  orderNumber Json?  @unique
+}
+
+model OrderItem {
+  id String @id @default(uuid())
+}
+
+model Permission {
+  id       String @id @default(uuid())
+  resource Json?
+  userId   Json?
+
+  @@unique([userId, resource])
+}
+
+model Product {
+  id         String   @id @default(uuid())
+  categoryId String
+  createdAt  DateTime
+  name       String
+  price      Float
+  quantity   BigInt
+  sku        String   @unique
+  status     String
+  supplierId String
+  userId     String
+}
+
+model Session {
+  id           String @id @default(uuid())
+  sessionToken Json?  @unique
+}
+
+model StockAlert {
+  id String @id @default(uuid())
+}
+
+model StockAllocation {
+  id           String @id @default(uuid())
+  departmentId Json?
+  productId    Json?
+
+  @@unique([productId, departmentId])
+}
+
+model Supplier {
+  id     String @id @default(uuid())
+  name   String
+  userId String
+}
+
+model User {
+  id        String    @id @default(uuid())
+  createdAt DateTime
+  email     String    @unique
+  name      String
+  verified  Boolean @default(false)
+  password  String
+  updatedAt DateTime?
+  username  String?   @unique
+}
+
+model UserAction {
+  id String @id @default(uuid())
+}
+
+model VerificationToken {
+  id    String @id @default(uuid())
+  token Json?  @unique
+}
